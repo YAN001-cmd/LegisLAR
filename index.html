@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegisLar — Limpeza doméstica sem burocracia</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#697386;--primary:#3157d5;--primary2:#203fa8;--green:#16845b;--line:#e4e8f0;--danger:#c43d4b;--shadow:0 10px 30px rgba(25,39,75,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.top{background:linear-gradient(135deg,#182d72,#3157d5);color:#fff;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:850;letter-spacing:-.5px}.logo span{opacity:.7}.nav{display:flex;gap:8px}.nav button{background:transparent;color:#fff;padding:9px 12px;border-radius:9px}.nav button:hover{background:#ffffff1c}
+main{max-width:1180px;margin:auto;padding:32px 20px 70px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:stretch;margin-bottom:25px}.hero>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}.hero .pitch{background:linear-gradient(145deg,#edf2ff,#fff)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:0 0 15px;letter-spacing:-2px}h2{margin:0 0 15px}h3{margin:0 0 8px}p{color:var(--muted);line-height:1.55}.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary,.secondary,.danger{padding:12px 17px;border-radius:11px;font-weight:700}.primary{background:var(--primary);color:#fff}.primary:hover{background:var(--primary2)}.secondary{background:#edf1f8;color:var(--ink)}.danger{background:#fff0f1;color:var(--danger)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.icon{font-size:27px;margin-bottom:12px}
+.section{margin-top:28px}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:13px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tab{background:#e9edf5;padding:10px 14px;border-radius:10px}.tab.active{background:var(--primary);color:#fff}
+.form{max-width:720px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{border:1px solid var(--line);padding:12px;border-radius:10px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}.field textarea{min-height:100px;resize:vertical}
+.search{display:flex;gap:10px;margin-bottom:15px}.search input{flex:1;padding:13px;border:1px solid var(--line);border-radius:11px}.pro-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.pro{display:flex;justify-content:space-between;gap:15px;align-items:center}.avatar{width:52px;height:52px;border-radius:50%;background:#e8edff;color:var(--primary);display:grid;place-items:center;font-weight:850;font-size:19px;flex:none}.pro-info{display:flex;align-items:center;gap:12px;min-width:0}.rating{font-weight:750;color:#9a6b00}.tag{display:inline-block;background:#eef7f3;color:var(--green);padding:5px 8px;border-radius:8px;font-size:12px;font-weight:700;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{font-size:26px;display:block}.stat small{color:var(--muted)}
+.booking{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}.booking:last-child{border-bottom:0}.status{padding:6px 9px;border-radius:8px;font-size:12px;font-weight:800;background:#fff4d8;color:#8a6200}.status.confirmed{background:#eaf8f1;color:var(--green)}
+.modal{position:fixed;inset:0;background:#10182b99;display:grid;place-items:center;padding:18px;z-index:20}.modal-box{background:#fff;border-radius:18px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:25px}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#edf1f8;border-radius:50%;width:35px;height:35px}
+.contract{background:#fafbfe;border:1px solid var(--line);padding:20px;border-radius:12px;line-height:1.6}.contract h3{text-align:center}.check{display:flex;gap:9px;align-items:flex-start;margin:15px 0}.toast{position:fixed;right:20px;bottom:20px;background:#172033;color:#fff;padding:13px 16px;border-radius:11px;box-shadow:var(--shadow);z-index:30}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:800px){.hero,.grid,.pro-list{grid-template-columns:1fr}.fields,.stats{grid-template-columns:1fr 1fr}.nav{display:none}}@media(max-width:520px){.fields,.stats{grid-template-columns:1fr}.hero>div{padding:23px}main{padding:20px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">LegisLar<span> • limpeza sem burocracia</span></div>
+  <nav class="nav">
+    <button onclick="show('home')">Início</button>
+    <button onclick="show('buscar')">Buscar profissional</button>
+    <button onclick="show('painel')">Meu painel</button>
+  </nav>
+</header>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="pitch">
+      <div class="tag">CONTRATAÇÃO SIMPLES E FORMALIZADA</div>
+      <h1>Uma limpeza contratada. Tudo organizado.</h1>
+      <p>O LegisLar aproxima clientes e profissionais de limpeza, organiza o serviço e gera um registro de contratação claro — sem papelada desnecessária.</p>
+      <div class="cta"><button class="primary" onclick="show('buscar')">Encontrar profissional</button><button class="secondary" onclick="show('cadastro')">Quero trabalhar</button></div>
+    </div>
+    <div>
+      <h2>Como funciona?</h2>
+      <div class="card" style="box-shadow:none;margin-bottom:10px"><b>1. Encontre</b><p>Veja profissionais, avaliações e especialidades.</p></div>
+      <div class="card" style="box-shadow:none;margin-bottom:10px"><b>2. Combine</b><p>Escolha data, horário, duração e valor.</p></div>
+      <div class="card" style="box-shadow:none"><b>3. Formalize</b><p>O app registra os termos do serviço para as duas partes.</p></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="icon">🧹</div><h3>Serviços claros</h3><p>Defina exatamente o que será feito antes da contratação.</p></div>
+    <div class="card"><div class="icon">📄</div><h3>Registro digital</h3><p>Tenha um resumo da contratação disponível no painel.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Mais confiança</h3><p>Perfis, avaliações e histórico ajudam na decisão.</p></div>
+  </div>
+</section>
+
+<section id="buscar" class="hidden section">
+  <div class="section-title"><div><h2>Encontre um profissional</h2><p>Pesquise por nome ou especialidade.</p></div></div>
+  <div class="search"><input id="search" placeholder="Ex.: limpeza pesada, Ana..." oninput="renderPros()"><button class="primary" onclick="renderPros()">Pesquisar</button></div>
+  <div id="proList" class="pro-list"></div>
+</section>
+
+<section id="cadastro" class="hidden section">
+  <div class="card form">
+    <h2>Cadastro de profissional</h2><p>Crie um perfil para receber solicitações de serviço.</p>
+    <form onsubmit="saveProfessional(event)">
+      <div class="fields">
+        <div class="field"><label>Nome</label><input id="pname" required></div>
+        <div class="field"><label>Cidade</label><input id="pcity" placeholder="Ex.: São Paulo" required></div>
+        <div class="field"><label>Especialidade</label><select id="pspecialty"><option>Limpeza residencial</option><option>Limpeza pesada</option><option>Pós-obra</option><option>Organização</option><option>Passadoria</option></select></div>
+        <div class="field"><label>Valor por diária (R$)</label><input id="pprice" type="number" min="1" step="0.01" required></div>
+        <div class="field full"><label>Descrição</label><textarea id="pdesc" placeholder="Fale brevemente sobre sua experiência e serviços."></textarea></div>
+      </div>
+      <button class="primary" style="margin-top:15px">Cadastrar profissional</button>
+    </form>
+  </div>
+</section>
+
+<section id="painel" class="hidden section">
+  <div class="section-title"><div><h2>Meu painel</h2><p>Contratações e registros deste dispositivo.</p></div></div>
+  <div class="stats">
+    <div class="stat"><strong id="statTotal">0</strong><small>Contratações</small></div>
+    <div class="stat"><strong id="statConfirmed">0</strong><small>Confirmadas</small></div>
+    <div class="stat"><strong id="statSpent">R$ 0</strong><small>Valor contratado</small></div>
+    <div class="stat"><strong id="statPros">0</strong><small>Profissionais</small></div>
+  </div>
+  <div class="card section"><h3>Histórico</h3><div id="history"></div></div>
+</section>
+</main>
+
+<footer>LegisLar — protótipo funcional de formalização de serviços domésticos.</footer>
+
+<div id="modal" class="modal hidden">
+ <div class="modal-box">
+  <div class="modal-head"><h2 id="modalTitle">Contratar</h2><button class="close" onclick="closeModal()">×</button></div>
+  <div id="modalContent"></div>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const basePros=[
+ {id:1,name:"Ana Souza",city:"São Paulo",specialty:"Limpeza residencial",price:160,rating:4.9,desc:"Experiência em limpeza geral, cozinha e banheiros."},
+ {id:2,name:"Mariana Lima",city:"São Paulo",specialty:"Limpeza pesada",price:220,rating:4.8,desc:"Limpeza detalhada e pós-mudança."},
+ {id:3,name:"Carla Mendes",city:"Santo André",specialty:"Organização",price:140,rating:5.0,desc:"Organização de ambientes e limpeza residencial."},
+ {id:4,name:"Juliana Alves",city:"São Paulo",specialty:"Pós-obra",price:280,rating:4.7,desc:"Limpeza pós-obra e preparação do imóvel."}
+];
+let pros=JSON.parse(localStorage.getItem("legislar_pros")||"null")||basePros;
+let bookings=JSON.parse(localStorage.getItem("legislar_bookings")||"[]");
+
+function show(id){
+ ["home","buscar","cadastro","painel"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+ if(id==="buscar")renderPros(); if(id==="painel")renderPanel(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function initials(n){return n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()}
+function renderPros(){
+ const q=(document.getElementById("search")?.value||"").toLowerCase();
+ const list=pros.filter(p=>(p.name+" "+p.city+" "+p.specialty+" "+p.desc).toLowerCase().includes(q));
+ document.getElementById("proList").innerHTML=list.length?list.map(p=>`
+ <div class="card pro"><div class="pro-info"><div class="avatar">${initials(p.name)}</div><div><h3>${p.name}</h3><div>${p.specialty} • ${p.city}</div><div class="rating">★ ${p.rating.toFixed(1)}</div><div class="tag">R$ ${Number(p.price).toFixed(2)} / diária</div></div></div>
+ <button class="primary" onclick="openBooking(${p.id})">Contratar</button></div>`).join(""):`<div class="card"><h3>Nenhum profissional encontrado.</h3><p>Tente outro termo de pesquisa.</p></div>`;
+}
+function openBooking(id){
+ const p=pros.find(x=>x.id===id);
+ document.getElementById("modalTitle").textContent="Contratar "+p.name;
+ document.getElementById("modalContent").innerHTML=`
+ <form onsubmit="confirmBooking(event,${p.id})">
+ <div class="fields">
+  <div class="field"><label>Data</label><input id="bdate" type="date" min="${new Date().toISOString().slice(0,10)}" required></div>
+  <div class="field"><label>Horário</label><input id="btime" type="time" required></div>
+  <div class="field"><label>Duração</label><select id="bduration"><option value="1">1 diária</option><option value="2">2 diárias</option><option value="3">3 diárias</option></select></div>
+  <div class="field"><label>Valor total</label><input id="bprice" value="R$ ${p.price.toFixed(2)}" disabled></div>
+  <div class="field full"><label>Serviços combinados</label><textarea id="bservice" required>Limpeza residencial geral</textarea></div>
+  <div class="field full"><label>Observações</label><textarea id="bnotes" placeholder="Ex.: há pets, instruções de acesso..."></textarea></div>
+ </div>
+ <div class="check"><input id="agree" type="checkbox" required><label>Confirmo que as informações acima representam o combinado entre cliente e profissional.</label></div>
+ <button class="primary">Gerar formalização</button></form>`;
+ document.getElementById("modal").classList.remove("hidden");
+}
+function confirmBooking(e,id){
+ e.preventDefault(); const p=pros.find(x=>x.id===id), dur=Number(document.getElementById("bduration").value);
+ const b={id:Date.now(),pro:p.name,proId:id,date:document.getElementById("bdate").value,time:document.getElementById("btime").value,duration:dur,price:p.price*dur,service:document.getElementById("bservice").value,notes:document.getElementById("bnotes").value,status:"Confirmada",created:new Date().toISOString()};
+ bookings.unshift(b);save();showContract(b); 
+}
+function showContract(b){
+ document.getElementById("modalTitle").textContent="Formalização do serviço";
+ document.getElementById("modalContent").innerHTML=`<div class="contract">
+ <h3>REGISTRO DE CONTRATAÇÃO — LEGISLAR</h3>
+ <p><b>Profissional:</b> ${b.pro}</p><p><b>Data:</b> ${new Date(b.date+"T12:00:00").toLocaleDateString("pt-BR")} às ${b.time}</p>
+ <p><b>Duração:</b> ${b.duration} diária(s)</p><p><b>Serviço:</b> ${escapeHtml(b.service)}</p>
+ <p><b>Valor combinado:</b> R$ ${b.price.toFixed(2)}</p><p><b>Observações:</b> ${escapeHtml(b.notes||"Nenhuma.")}</p>
+ <hr><p>Este registro resume as condições informadas no aplicativo e serve como comprovante digital do combinado. Ele não substitui documentos exigidos por lei, quando aplicáveis.</p>
+ </div>
+ <div class="cta">
+ <button class="primary" onclick="window.print()">Imprimir / salvar PDF</button>
+ <button class="primary" onclick="generateReceipt(b)">Gerar comprovante em PDF</button>
+ <button class="secondary" onclick="closeModal();show('painel')">Ir para meu painel</button>
+</div>`;
+ toast("Serviço formalizado com sucesso!");
+}
+
+function generateReceipt(b){
+ const numero="LEG-"+String(b.id).slice(-8);
+ const dataEmissao=new Date().toLocaleDateString("pt-BR");
+ const dataServico=new Date(b.date+"T12:00:00").toLocaleDateString("pt-BR");
+ const w=window.open("","_blank","width=900,height=900");
+ if(!w){toast("Permita pop-ups para gerar o PDF.");return}
+ w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+ <title>Comprovante LegisLar ${numero}</title>
+ <style>
+ body{font-family:Arial,sans-serif;color:#172033;margin:0;background:#eee}
+ .page{width:210mm;min-height:297mm;background:#fff;margin:20px auto;padding:18mm;box-sizing:border-box}
+ .head{display:flex;justify-content:space-between;border-bottom:3px solid #3157d5;padding-bottom:18px}
+ .brand{font-size:28px;font-weight:800;color:#3157d5}.muted{color:#687386}
+ .box{border:1px solid #dfe4ed;border-radius:8px;padding:14px;margin-top:16px}
+ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:10px;border-bottom:1px solid #e5e8ee;text-align:left}
+ .total{text-align:right;font-size:20px;font-weight:800;margin-top:18px}
+ .notice{background:#fff7df;border:1px solid #ead18a;padding:12px;border-radius:7px;font-size:12px;line-height:1.5;margin-top:20px}
+ .foot{margin-top:45px;text-align:center;font-size:11px;color:#687386}
+ @media print{body{background:#fff}.page{margin:0;width:auto;min-height:auto}}
+ </style></head><body><div class="page">
+ <div class="head"><div><div class="brand">LegisLar</div><div class="muted">Formalização de serviços domésticos</div></div>
+ <div style="text-align:right"><b>COMPROVANTE DE SERVIÇO</b><br>Nº ${numero}<br>Emissão: ${dataEmissao}</div></div>
+ <div class="box"><b>Profissional</b><p>${escapeHtml(b.pro)}</p>
+ <b>Cliente</b><p>Cliente cadastrado no LegisLar</p></div>
+ <div class="box"><b>Dados do serviço</b><table>
+ <tr><th>Data</th><td>${dataServico}</td></tr>
+ <tr><th>Horário</th><td>${b.time}</td></tr>
+ <tr><th>Duração</th><td>${b.duration} diária(s)</td></tr>
+ <tr><th>Serviço</th><td>${escapeHtml(b.service)}</td></tr>
+ <tr><th>Observações</th><td>${escapeHtml(b.notes||"Nenhuma.")}</td></tr>
+ </table><div class="total">Total: R$ ${b.price.toFixed(2)}</div></div>
+ <div class="notice"><b>Documento demonstrativo.</b> Este comprovante é gerado pelo LegisLar para registrar a contratação e o valor informado pelas partes. Não é uma Nota Fiscal eletrônica emitida por prefeitura ou autoridade tributária e não substitui documento fiscal quando este for legalmente exigido.</div>
+ <div class="foot">LegisLar • Registro digital de contratação • ${numero}</div>
+ </div><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+ w.document.close();
+}
+function saveProfessional(e){
+ e.preventDefault(); const p={id:Date.now(),name:pname.value,city:pcity.value,specialty:pspecialty.value,price:Number(pprice.value),rating:5,desc:pdesc.value||"Profissional cadastrado no LegisLar."};
+ pros.push(p);localStorage.setItem("legislar_pros",JSON.stringify(pros));toast("Perfil cadastrado!");e.target.reset();show("buscar");
+}
+function renderPanel(){
+ document.getElementById("statTotal").textContent=bookings.length;
+ document.getElementById("statConfirmed").textContent=bookings.filter(b=>b.status==="Confirmada").length;
+ document.getElementById("statSpent").textContent="R$ "+bookings.reduce((s,b)=>s+b.price,0).toFixed(2);
+ document.getElementById("statPros").textContent=pros.length;
+ document.getElementById("history").innerHTML=bookings.length?bookings.map(b=>`
+ <div class="booking"><div><b>${b.pro}</b><div>${new Date(b.date+"T12:00:00").toLocaleDateString("pt-BR")} • ${b.time} • ${b.service}</div><small>R$ ${b.price.toFixed(2)}</small></div><span class="status confirmed">${b.status}</span></div>`).join(""):`<p>Nenhuma contratação ainda. <button class="secondary" onclick="show('buscar')">Encontrar profissional</button></p>`;
+}
+function save(){localStorage.setItem("legislar_bookings",JSON.stringify(bookings))}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2600)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+renderPros();
+</script>
+</body>
+</html>
